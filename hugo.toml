@@ -1,4 +1,4 @@
-baseURL = "https://www.daves.cloud/"
+baseURL = "https://food.daves.cloud/"
 title = "eCook"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false

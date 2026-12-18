@@ -1,4 +1,4 @@
-# eCook — daves.cloud
+# eCook — food.daves.cloud
 
 Recipe site built with [Hugo](https://gohugo.io) and deployed to GitHub Pages.
 
