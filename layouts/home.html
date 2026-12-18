@@ -1,0 +1,28 @@
+{{ define "head" }}
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+  <script src="/pagefind/pagefind-ui.js"></script>
+{{ end }}
+{{ define "main" }}
+{{- $hero := resources.Get "images/hero.jpg" }}
+{{- $heroImg := $hero.Fill "1920x640 webp q75" }}
+<section class="hero" style="background-image:url('{{ $heroImg.RelPermalink }}')">
+  <div class="hero-inner">
+    <h1>{{ site.Title }}</h1>
+    <p>{{ site.Params.description }}</p>
+  </div>
+</section>
+<div class="wrap">
+  <div id="search"></div>
+  <div class="grid">
+    {{- range where site.RegularPages "Section" "post" }}
+      {{ partial "card.html" . }}
+    {{- end }}
+  </div>
+</div>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.PagefindUI) new PagefindUI({ element: '#search', showSubResults: false, showImages: true,
+      translations: { placeholder: {{ i18n "search" }} } });
+  });
+</script>
+{{ end }}

@@ -1,0 +1,33 @@
+baseURL = "https://www.daves.cloud/"
+title = "eCook"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  author = "Dave & Inna Ezrakhovich"
+  facebook = "https://www.facebook.com/davescorpions"
+
+[languages]
+  [languages.en]
+    label = "English"
+    weight = 1
+    [languages.en.params]
+      description = "Recipes of food we love to prepare — hopefully it will bring you as much joy as it brings us."
+  [languages.he]
+    label = "עברית"
+    direction = "rtl"
+    weight = 2
+    [languages.he.params]
+      description = "מתכונים של אוכל שאנחנו אוהבים להכין — מקווים שיביאו לכם את אותה השמחה שהם מביאים לנו."
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[imaging]
+  resampleFilter = "Lanczos"
+
+[outputs]
+  home = ["html"]
+  section = ["html"]

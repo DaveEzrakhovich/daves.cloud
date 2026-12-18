@@ -1,0 +1,12 @@
+{{- $names := split (.Get 0) " " }}
+<div class="gallery{{ if eq (len $names) 1 }} single{{ end }}">
+  {{- range $names }}
+    {{- with $.Page.Resources.Get . }}
+      {{- $sm := .Fit "900x900 webp q80" }}
+      {{- $lg := .Fit "2000x2000 webp q85" }}
+      <a href="{{ $lg.RelPermalink }}" target="_blank"><img src="{{ $sm.RelPermalink }}" width="{{ $sm.Width }}" height="{{ $sm.Height }}" alt="" loading="lazy"></a>
+    {{- else }}
+      {{- errorf "gallery: %q not found in %s" . $.Page.File.Path }}
+    {{- end }}
+  {{- end }}
+</div>

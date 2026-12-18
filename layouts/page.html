@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="wrap post" data-pagefind-body>
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      · {{ i18n "min_read" (dict "Count" .ReadingTime) }}
+    </p>
+    {{- with partial "cover.html" (dict "page" . "spec" "320x240 webp") }}
+    <img hidden data-pagefind-meta="image[src]" src="{{ .RelPermalink }}" alt="">
+    {{- end }}
+  </header>
+  <div class="content">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

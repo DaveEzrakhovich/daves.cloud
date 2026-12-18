@@ -1,0 +1,7 @@
+{{- /* Returns a processed cover image resource for .page, or nothing. */ -}}
+{{- $img := false }}
+{{- with .page.Params.cover }}{{ $img = $.page.Resources.Get . }}{{ end }}
+{{- if not $img }}{{ $img = .page.Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}{{ end }}
+{{- if and (not $img) .page.IsHome }}{{ $img = resources.Get "images/hero.jpg" }}{{ end }}
+{{- with $img }}{{ return .Fill (printf "%s q80" $.spec) }}{{ end }}
+{{- return false }}

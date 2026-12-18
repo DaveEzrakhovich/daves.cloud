@@ -1,0 +1,3 @@
+{{- with .Page.Resources.Get (.Get 0) }}
+<video class="video" src="{{ .RelPermalink }}" controls preload="metadata" playsinline></video>
+{{- else }}{{ errorf "video: %q not found in %s" ($.Get 0) .Page.File.Path }}{{ end }}
